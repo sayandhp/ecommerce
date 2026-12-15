@@ -1,4 +1,4 @@
-// fallback data when django isnt up
+// Fallback data so the storefront still works when the Django server isn't running
 const raw = [
   ['Arc Wireless Headphones','Electronics',2499,'photo-1505740420928-5e560c06d30e'],['Pulse Mini Speaker','Electronics',3890,'photo-1608043152269-423dbba4e7e1'],['Nova Smartwatch','Electronics',5299,'photo-1523275335684-37898b6baf30'],['Orbit Mechanical Keyboard','Electronics',1799,'photo-1587829741301-dc798b83add3'],['Halo Desk Lamp','Electronics',2190,'photo-1507473885765-e6ed057f782c'],
   ['Everyday Linen Shirt','Fashion',2499,'photo-1521572163474-6864f9cf17ab'],['Studio Crossbody','Fashion',3890,'photo-1553062407-98eeb64c6a62'],['Weekend Tote','Fashion',5299,'photo-1542291026-7eec264c27ff'],['Cloud Knit Sweater','Fashion',1799,'photo-1571781926291-c477ebfd024b'],['Contour Sunglasses','Fashion',2190,'photo-1548036328-c9fa89d128fa'],

@@ -1,6 +1,6 @@
-# NEXORA database schema
+# NEXORA Database Schema
 
-SQLite stores the catalogue through Django ORM. `Category` has a one-to-many relationship with `Product`: each product references exactly one category, and a category may contain many products. Category deletion is protected while products refer to it.
+SQLite stores the product catalogue through Django ORM. `Category` and `Product` have a one-to-many relationship: each product points to one category, and a category can hold many products. Deleting a category that still has products is blocked by `on_delete=models.PROTECT`.
 
 ```mermaid
 erDiagram
@@ -27,4 +27,4 @@ erDiagram
     }
 ```
 
-The initial schema is versioned in `backend/store/migrations/0001_initial.py`. Run `python manage.py migrate` after installing backend requirements.
+The initial migration lives in `backend/store/migrations/0001_initial.py`. Run `python manage.py migrate` after installing backend packages.

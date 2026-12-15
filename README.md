@@ -1,26 +1,26 @@
 # NEXORA — E-Commerce Product Listing Website
 
-A full-stack shopping catalogue built with React, Vite, Django REST Framework, and SQLite. The React interface consumes the Django API and keeps cart state in browser localStorage.
+NEXORA is a full-stack shopping catalogue built with React, Vite, Django REST Framework, and SQLite. The React frontend loads products and categories from Django and stores the user's shopping bag in `localStorage`.
 
-## Features
+## What It Does
 
-- Responsive home, catalogue, product detail, and cart pages.
-- Category navigation, text search, price range, and price/newest/featured sorting.
-- Product details with stock, rating, quantity controls, and cart actions.
-- Cart quantity changes, removal, subtotal, and persistence across reloads.
-- Django models, filtered REST endpoints, and a command that seeds five categories and 25 products.
-- Friendly API loading and error states; bundled fallback catalogue keeps browsing available while the API is offline.
+- Home page with a hero banner, five category cards, featured products, and a brand story section.
+- Catalogue page (`/shop`) with category filtering, keyword search, min/max price bounds, and sorting by featured, newest, or price.
+- Product detail page (`/product/:id`) with stock count, quantity controls clamped to available stock, and related items from the same category.
+- Shopping bag (`/cart`) with quantity updates, item removal, free shipping over ₹2,499, and `localStorage` persistence.
+- Django backend with `Category` and `Product` models, filtered REST endpoints, and a `seed_products` command that populates 5 categories and 25 products.
+- Bundled fallback data in `frontend/src/data.js` so the UI still works if the Django API is offline.
 
 ## Stack
 
-React, Vite, JavaScript, HTML5, CSS3, React Router, Fetch API, Python, Django, Django REST Framework, SQLite, Django ORM.
+React, Vite, React Router, Lucide React, JavaScript, HTML5, CSS3, Python, Django, Django REST Framework, django-cors-headers, and SQLite.
 
-## Prerequisites
+## Requirements
 
 - Python 3.10+
 - Node.js 18+
 
-## Setup
+## Running Locally
 
 ### Backend
 
@@ -35,11 +35,11 @@ python manage.py seed_products
 python manage.py runserver
 ```
 
-API root: `http://127.0.0.1:8000/api/`
+The API runs at `http://127.0.0.1:8000/api/`.
 
 ### Frontend
 
-In another terminal:
+In a second terminal:
 
 ```bash
 cd frontend
@@ -47,19 +47,16 @@ npm install
 npm run dev
 ```
 
-Vite proxies `/api` to Django at `http://127.0.0.1:8000`. Set `VITE_API_URL` to use another API origin.
+Vite serves the app at `http://localhost:5173/` and proxies `/api` requests to `http://127.0.0.1:8000`.
 
-## API endpoints
+## API Endpoints
 
 - `GET /api/categories/`
-- `GET /api/products/` (supports `category`, `search`, `min_price`, `max_price`, `ordering=price| -price|newest|featured`)
+- `GET /api/products/` (accepts `category`, `search`, `min_price`, `max_price`, and `ordering=price|-price|newest|featured`)
 - `GET /api/products/<id>/`
 
-## Screenshots
-
-Capture the running pages and place images in `docs/screenshots/`. Suggested views: homepage, catalogue with filters, product details, and cart. Screenshot placeholders and captions are in [the project report](docs/project-report.md).
-
-## Documentation
+## Documentation & Screenshots
 
 - [Project report](docs/project-report.md)
 - [Database schema](docs/database-schema.md)
+- UI screenshots are saved in `docs/screenshots/`.

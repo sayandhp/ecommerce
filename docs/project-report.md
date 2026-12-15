@@ -1,60 +1,54 @@
 # NEXORA — E-Commerce Product Listing Website
 
-**Author:** Sayandh  
-**Date:** 15 December 2026  
+## 1. Cover Page
 
-## 1. Executive Summary
-
-NEXORA is a full-stack e-commerce product catalogue and shopping bag web application built with React, Vite, Django REST Framework, and SQLite. It serves a catalogue of 25 products across five categories: Electronics, Fashion, Accessories, Home & Living, and Sports.
-
-Users can browse featured collections on the home page, search and filter products by category and price range, sort results, inspect product details with live stock limits, and manage a shopping bag stored in the browser. On the backend, Django models the catalogue in SQLite and exposes filtered JSON endpoints over REST. To keep the interface testable even when the local Python server is offline, the React client bundles a matching preview dataset in `frontend/src/data.js` and switches to live API responses automatically whenever the backend is reachable.
-
-## 2. Technical Stack
-
-| Layer | Technologies & Packages | Version / Configuration | Purpose |
-| :--- | :--- | :--- | :--- |
-| Frontend Markup & Styling | HTML5, CSS3 | Custom properties, Grid, Flexbox, media queries | Page layout, typography (`Manrope`, `DM Sans`, Georgia), animations, and responsive breakpoints (`<=1000px`, `701px-900px`, `<=700px`) |
-| Frontend UI & Routing | React, React DOM, React Router DOM, Lucide React | React & Router (`latest`), `lucide-react` (`^0.468.0`) | Component views, client-side routing (`/`, `/shop`, `/product/:id`, `/cart`), state hooks, and icons |
-| Build & Dev Tooling | Vite, `@vitejs/plugin-react`, Node.js | ES modules, Node `v26.15.0`, Vite `v8.4.3` | Local dev server on port `5173`, production bundling, and `/api` proxy to port `8000` |
-| Client Storage & HTTP | Fetch API, `localStorage` | Storage key: `nexora-cart` | Fetching catalogue endpoints and saving bag items across page reloads |
-| Backend & API | Python, Django, Django REST Framework, `django-cors-headers` | `Django>=5.0,<6.0`, `djangorestframework>=3.15,<4.0`, `django-cors-headers>=4.4,<5.0` | ORM models, migrations, JSON serializers, generic views, query filtering, and CORS rules |
-| Database | SQLite via Django ORM | `backend/db.sqlite3` (`BigAutoField` PKs) | Relational storage for `Category` and `Product` records |
-| Version Control | Git | `.gitignore` | Excludes `__pycache__/`, `*.sqlite3`, `.venv/`, `node_modules/`, `frontend/dist/`, and `.env` |
-
-## 3. Project Architecture
-
-### 3.1 Repository Structure
-
-The repository separates the Django API (`backend/`), the React client (`frontend/`), and project documentation (`docs/`).
-
-| Path | Contents & Responsibility |
+| Field | Details |
 | :--- | :--- |
-| `backend/manage.py` | Django CLI entry point for migrations, seeding, and running the dev server |
-| `backend/requirements.txt` | Python package requirements (`Django`, `djangorestframework`, `django-cors-headers`) |
-| `backend/config/settings.py` | Installed apps, SQLite configuration, `Asia/Kolkata` timezone, CORS origins, and DRF JSON renderer |
-| `backend/config/urls.py` | Root URL routing for `/admin/` and `/api/` |
-| `backend/config/wsgi.py` | WSGI application entry point |
-| `backend/store/models.py` | `Category` and `Product` database models |
-| `backend/store/serializers.py` | `CategorySerializer` and `ProductSerializer` with read-only category name and slug fields |
-| `backend/store/views.py` | `CategoryList`, `ProductList`, and `ProductDetail` DRF generic views |
-| `backend/store/urls.py` | Store endpoints: `categories/`, `products/`, and `products/<int:pk>/` |
-| `backend/store/apps.py` | Django app configuration (`StoreConfig`) |
-| `backend/store/migrations/0001_initial.py` | Initial database migration creating `Category` and `Product` tables |
-| `backend/store/management/commands/seed_products.py` | Management command (`seed_products`) that seeds 5 categories and 25 products |
-| `frontend/index.html` | HTML shell loading `DM Sans` and `Manrope` fonts |
-| `frontend/package.json` | Frontend dependencies and scripts (`dev`, `build`, `preview`) |
-| `frontend/vite.config.js` | Vite configuration proxying `/api` requests to `http://127.0.0.1:8000` |
-| `frontend/src/main.jsx` | Mounts the React tree inside `BrowserRouter` and loads `style.css` |
-| `frontend/src/App.jsx` | Store state hook (`useSt`), navigation layout (`Hdr`, `Ftr`), and route views (`HomePg`, `ShopPg`, `DetPg`, `CrtPg`) |
-| `frontend/src/data.js` | Bundled fallback categories and 25 sample products for offline UI use |
-| `frontend/src/style.css` | Global theme variables, grid layouts, animations, and mobile/tablet breakpoints |
-| `docs/project-report.md` | Consolidated technical and feature report |
-| `docs/database-schema.md` | Standalone Mermaid ER diagram and migration note |
-| `docs/screenshots/` | Captured UI screenshots referenced by this report |
-| `Project One/code/` | Clean copy of backend and frontend source files without build or dependency artifacts |
-| `README.md`, `.gitignore` | Setup instructions and repository ignore rules |
+| Project Title | NEXORA — E-Commerce Product Listing Website |
+| Student Name | Sayandh P |
+| Course | Full-Stack Web Development |
+| Instructor's Name | Sanjana |
+| Submission Date | 15 December 2026 |
 
-### 3.2 System Architecture and Data Flow
+## 2. Introduction
+
+NEXORA is an e-commerce product listing and shopping bag web app built with React, Vite, Django REST Framework, and SQLite. It lists 25 products split across five categories: Electronics, Fashion, Accessories, Home & Living, and Sports.
+
+I set up the project as a split frontend and backend so the UI and API stay decoupled. On the frontend, visitors can browse collections on the home page, search and filter the catalogue, open individual product pages, and save items in a browser shopping bag. On the backend, Django stores categories and products in SQLite and exposes JSON endpoints with query-string filtering. I also added a matching fallback dataset in `frontend/src/data.js` so the pages still render and filter properly even when the Django server is turned off.
+
+## 3. Project Structure
+
+The project is split into `backend/` for the Django API, `frontend/` for the React app, and `docs/` for documentation and screenshots.
+
+### 3.1 File Organization
+
+| Path | What It Does |
+| :--- | :--- |
+| `backend/manage.py` | Runs Django management commands (`migrate`, `seed_products`, `runserver`) |
+| `backend/requirements.txt` | Lists Python dependencies (`Django`, `djangorestframework`, `django-cors-headers`) |
+| `backend/config/settings.py` | Configures installed apps, SQLite path, `Asia/Kolkata` timezone, CORS origins, and DRF JSON output |
+| `backend/config/urls.py` | Maps `/admin/` and `/api/` routes |
+| `backend/config/wsgi.py` | WSGI entry point for Django |
+| `backend/store/models.py` | Defines the `Category` and `Product` ORM tables |
+| `backend/store/serializers.py` | Serializes `Category` and `Product` records along with read-only `category_name` and `category_slug` |
+| `backend/store/views.py` | Implements `CategoryList`, `ProductList`, and `ProductDetail` API views |
+| `backend/store/urls.py` | Wires `categories/`, `products/`, and `products/<int:pk>/` under `/api/` |
+| `backend/store/apps.py` | Registers the `store` app with `BigAutoField` |
+| `backend/store/migrations/0001_initial.py` | Creates the initial `Category` and `Product` tables |
+| `backend/store/management/commands/seed_products.py` | Seeds 5 categories and 25 products into SQLite |
+| `frontend/index.html` | Loads the `DM Sans` and `Manrope` fonts and mounts `#root` |
+| `frontend/package.json` | Defines frontend packages and Vite scripts (`dev`, `build`, `preview`) |
+| `frontend/vite.config.js` | Proxies `/api` calls from Vite to `http://127.0.0.1:8000` |
+| `frontend/src/main.jsx` | Wraps `App` in `BrowserRouter` and imports `style.css` |
+| `frontend/src/App.jsx` | Holds the `useSt` store hook, header/footer layout, and page components (`HomePg`, `ShopPg`, `DetPg`, `CrtPg`) |
+| `frontend/src/data.js` | Exports `fallbackCategories` and `fallbackProducts` (25 items) for offline browsing |
+| `frontend/src/style.css` | Holds color variables, grid/flex layouts, animations, and responsive breakpoints |
+| `docs/project-report.md` | Project submission report |
+| `docs/database-schema.md` | Standalone Mermaid ER diagram |
+| `docs/screenshots/` | Captured UI screenshots |
+| `README.md`, `.gitignore` | Local setup notes and Git ignore rules |
+
+### 3.2 Architecture and Data Flow
 
 ```mermaid
 flowchart LR
@@ -74,17 +68,100 @@ flowchart LR
     ORM <--> DB
 ```
 
-- **Initial Hydration:** In `frontend/src/App.jsx`, the `useSt()` hook initializes state with `fallbackProducts` and `fallbackCategories` from `frontend/src/data.js`. It then sends parallel `fetch()` requests to `/api/products/` and `/api/categories/`. When Django responds with `200 OK`, live records replace the fallback data and hide the offline preview notice.
-- **Client Routing:** `BrowserRouter` in `frontend/src/main.jsx` maps `/` to `HomePg`, `/shop` to `ShopPg`, `/product/:id` to `DetPg`, and `/cart` to `CrtPg`. Any unknown path falls back to `HomePg`.
-- **Bag Persistence:** The `crt` array loads from `localStorage.getItem('nexora-cart')` on startup and writes back on every `add` or `upd` call.
-- **REST Endpoints (`backend/store/views.py`):**
-  - `GET /api/categories/` returns all categories sorted alphabetically by `name`.
-  - `GET /api/products/` joins category records via `select_related("category")` and filters by `category` (slug or case-insensitive name), `search` (`name`, `description`, or `category__name`), `min_price`, `max_price`, and `ordering` (`featured`, `newest`, `price`, or `-price`).
-  - `GET /api/products/<int:pk>/` returns a single product along with `category_name` and `category_slug`.
+When the app loads, `useSt()` in `frontend/src/App.jsx` populates state immediately from `fallbackProducts` and `fallbackCategories`, then fetches `/api/products/` and `/api/categories/` in parallel. If Django answers with `200 OK`, the live records replace the fallback array and the offline banner disappears.
 
-## 4. Database Schema
+Page navigation runs in the browser via `BrowserRouter`, mapping `/` to `HomePg`, `/shop` to `ShopPg`, `/product/:id` to `DetPg`, and `/cart` to `CrtPg`. Cart items are saved under `nexora-cart` in `localStorage` on every change.
 
-The database schema is defined in `backend/store/models.py` and tracked in `backend/store/migrations/0001_initial.py`. SQLite stores two tables linked by a one-to-many relationship: each `Category` can hold many `Product` records, and every `Product` references one `Category`.
+## 4. Technical Stack
+
+| Layer | Technologies & Packages | Version / Setup | Role |
+| :--- | :--- | :--- | :--- |
+| Frontend Markup & Styling | HTML5, CSS3 | CSS variables, Grid, Flexbox, media queries | Page layout, `Manrope` / `DM Sans` / Georgia typography, and breakpoints (`<=1000px`, `701px-900px`, `<=700px`) |
+| Frontend UI & Routing | React, React DOM, React Router DOM, Lucide React | React & Router (`latest`), `lucide-react` (`^0.468.0`) | UI components, client-side routes, state hooks, and icons |
+| Build & Dev Tooling | Vite, `@vitejs/plugin-react`, Node.js | ES modules, Node `v26.15.0`, Vite `v8.4.3` | Local dev server on port `5173`, production builds, and `/api` proxy to port `8000` |
+| Client Storage & HTTP | Fetch API, `localStorage` | Key: `nexora-cart` | API requests and persistent bag state |
+| Backend & API | Python, Django, Django REST Framework, `django-cors-headers` | Python `3.12.10`, `Django>=5.0,<6.0`, `djangorestframework>=3.15,<4.0`, `django-cors-headers>=4.4,<5.0` | Data models, migrations, serializers, filtered REST views, and CORS headers |
+| Database | SQLite via Django ORM | `backend/db.sqlite3` (`BigAutoField` PKs) | Stores `Category` and `Product` tables |
+| Version Control | Git | `.gitignore` | Ignores `__pycache__/`, `*.sqlite3`, `.venv/`, `node_modules/`, `frontend/dist/`, and `.env` |
+
+## 5. Features and Functionalities
+
+### 5.1 Header and Footer Layout
+The header (`Hdr`) sits below a free-shipping banner (`over ₹2,499`) and includes the `NEXORA®` brand link, navigation (`Shop`, `Collections`, `Our story`), a mobile menu toggle, a search link, and a live bag item count. At the bottom of every page, `Ftr` renders quick links, contact links, and a newsletter input.
+
+### 5.2 Home Page (`/`)
+The home view (`HomePg`) opens with a full-bleed hero image and a `Discover the collection` link to `/shop`. Below that, `Shop by mood.` arranges the five categories in a staggered grid that links straight to `/shop?category=<slug>`. It also renders four featured items under `Customer favourites.`, a brand story block (`#story`), and a quote strip.
+
+### 5.3 Catalogue, Search, Filters, and Sorting (`/shop`)
+`ShopPg` displays all 25 products in a 3-column desktop grid (2 columns on smaller screens) with `Bestseller` or `Considered choice` tags, INR (`₹`) prices, star ratings, wishlist heart toggles, and hover `Add to bag` buttons.
+
+- **Category Sidebar:** Lists `Everything` (`25`) and the five categories (`5` items each). On screens under `700px`, it collapses behind a `Refine` button.
+- **Keyword Search:** Filters products on the fly by matching product names and category names.
+- **Price Bounds & Sort Menu:** Accepts `Min` and `Max` INR inputs and sorts by `Featured`, `Newest`, `Price: low to high`, or `Price: high to low`.
+- **Active Filter Chips:** Shows removable chips for any active category, search text, or price filter, alongside a `Clear all` reset button.
+
+### 5.4 Product Detail Page (`/product/:id`)
+`DetPg` loads a larger product photo (`w=1400`), category label, rating, tax-inclusive price, description, and stock count. The quantity stepper stays between `1` and `product.stock`, updates the price shown inside the `Add to bag` button (`price * qty`), and flashes a short confirmation when clicked. Below the main details, it lists up to three related products from the same category.
+
+### 5.5 Shopping Bag (`/cart`)
+`CrtPg` reads the saved bag from `localStorage`, lets users change quantities or remove lines, and calculates the order summary automatically. Subtotals at or above ₹2,499 get free shipping (`On us`), while smaller orders add `₹99`. Clicking checkout pops up a demo confirmation alert since payment processing is not part of this build.
+
+### 5.6 Django REST Endpoints and Seeding
+- `GET /api/categories/` returns all categories sorted by `name`.
+- `GET /api/products/` uses `select_related("category")` and filters by `category`, `search`, `min_price`, `max_price`, and `ordering` (`featured`, `newest`, `price`, `-price`).
+- `GET /api/products/<int:pk>/` returns one product with `category_name` and `category_slug`.
+- `python manage.py seed_products` runs `update_or_create` to populate 5 categories and 25 products without creating duplicates if run again.
+
+## 6. Screenshots and Visuals
+
+### 6.1 Home Page and Navigation
+
+![Home page hero and navigation bar](screenshots/home.png)  
+*Figure 1 (`docs/screenshots/home.png`): Home page hero banner, shipping strip, and navigation header.*
+
+### 6.2 Category Collections
+
+![Category collections grid](screenshots/colloction.png)  
+*Figure 2 (`docs/screenshots/colloction.png`): Five-category collection grid linking to filtered shop pages.*
+
+### 6.3 Brand Story and Footer
+
+![Brand story section and footer](screenshots/ourstory.png)  
+*Figure 3 (`docs/screenshots/ourstory.png`): Brand story block, quote strip, and footer.*
+
+### 6.4 Full Product Catalogue
+
+![Full product catalogue](screenshots/shop.png)  
+*Figure 4 (`docs/screenshots/shop.png`): `/shop` listing showing all 25 items, sidebar counts, and sort controls.*
+
+### 6.5 Category Filtering
+
+![Category-filtered product view](screenshots/categorywise.png)  
+*Figure 5 (`docs/screenshots/categorywise.png`): Accessories category filter (`05 pieces to love`) with active chip.*
+
+### 6.6 Keyword Search
+
+![Keyword search results](screenshots/search.png)  
+*Figure 6 (`docs/screenshots/search.png`): Live search for `"shir"` narrowing the list to Everyday Linen Shirt.*
+
+### 6.7 Price Range Filtering and Sorting
+
+![Price range filter view](screenshots/pricerangesort.png)  
+*Figure 7 (`docs/screenshots/pricerangesort.png`): Price filter (`₹2,500` to `₹4,000`) showing five matching items.*
+
+### 6.8 Product Detail View
+
+![Product detail page](screenshots/overview.png)  
+*Figure 8 (`docs/screenshots/overview.png`): Product detail page for Everyday Linen Shirt with quantity `02` (`₹4,998`) and `Bag 2` in the header.*
+
+### 6.9 Shopping Bag and Order Summary
+
+![Shopping bag and order summary](screenshots/onbag.png)  
+*Figure 9 (`docs/screenshots/onbag.png`): Shopping bag with updated quantity, free shipping (`On us`), and `₹4,998` total.*
+
+## 7. Database Structure
+
+The database tables live in `backend/store/models.py` and `backend/store/migrations/0001_initial.py`. SQLite stores two tables in a one-to-many (`1:N`) relationship: one `Category` can contain many `Product` rows, and each `Product` links back to one `Category`.
 
 ```mermaid
 erDiagram
@@ -111,92 +188,33 @@ erDiagram
     }
 ```
 
-- **Category (`store_category`):** Uses an auto-incrementing `BigAutoField` primary key, unique `name` (`max_length=80`) and `slug` fields, optional `description`, and an `image` URL.
+- **Category (`store_category`):** Uses a `BigAutoField` primary key, unique `name` (`max_length=80`) and `slug` fields, optional `description`, and an `image` URL.
 - **Product (`store_product`):** Stores `name` (`max_length=160`), unique `slug`, `description`, `price` (`DecimalField(max_digits=10, decimal_places=2)`), `image`, `rating` (`DecimalField(max_digits=2, decimal_places=1, default=4.5)`), `stock` (`PositiveIntegerField`), `featured` (`BooleanField`), and `created_at` (`DateTimeField(auto_now_add=True)`).
-- **Referential Integrity:** `Product.category` specifies `on_delete=models.PROTECT`, so Django blocks deleting a category while products still point to it.
-- **Database Seeding:** Running `python manage.py seed_products` executes an idempotent `update_or_create` loop that creates 5 categories and 25 products (5 products per category, 2 marked `featured` per category, priced between ₹1,799 and ₹5,299).
+- **Referential Integrity:** `Product.category` uses `on_delete=models.PROTECT` (`related_name="products"`), so Django blocks deleting a category while products still point to it.
+- **Seeding:** `seed_products` creates 5 categories and 25 products (5 per category, 2 featured per category, priced from ₹1,799 to ₹5,299).
 
-## 5. Feature Breakdown and Screenshots
+## 8. Challenges Faced
 
-### 5.1 Home Page and Navigation
+1. **Keeping the UI Usable Before Python Setup:**  
+   Initially, running `python` on this Windows machine opened the Microsoft Store alias, so the Django server could not start locally. Adding `fallbackCategories` and `fallbackProducts` in `frontend/src/data.js` and duplicating the filter/sort logic in `ShopPg` let me build and test the whole storefront before setting up `backend/.venv` with Python `3.12.10`.
+2. **CORS Between Vite and Django:**  
+   Serving React on port `5173` and Django on port `8000` triggers browser cross-origin blocks. I handled this in both configs: `frontend/vite.config.js` forwards `/api` requests to `127.0.0.1:8000`, and `backend/config/settings.py` allows `http://localhost:5173` and `http://127.0.0.1:5173` via `django-cors-headers`.
+3. **Cart Persistence and Stock Limits Without Login:**  
+   Because there is no user login flow, the bag needed to survive page reloads while staying within stock limits. Saving serialized cart items under `nexora-cart` in `localStorage`, clamping the detail-page stepper to `product.stock`, and dropping items whenever quantity goes below `1` fixed both edge cases.
+4. **Mobile and Tablet Grids:**  
+   The 5-tile category layout, sidebar filters, and two-column detail and cart views did not fit narrow viewports out of the box. Adding media queries in `frontend/src/style.css` (`1000px`, `701px-900px`, and `700px`) moved the navigation links into a dropdown drawer, tucked the sidebar under a `Refine` button, and adjusted grid columns down to `320px`.
 
-The header (`Hdr`) displays a free-shipping announcement bar (over ₹2,499), the `NEXORA®` brand mark, links to `Shop`, `Collections`, and `Our story`, a search shortcut, and a live bag counter. Below it, the hero section opens with full-bleed imagery and a primary button linking to `/shop`.
+## 9. Conclusion
 
-![Home page hero and navigation bar](screenshots/home.png)  
-*Figure 1 (`docs/screenshots/home.png`): Home page hero banner, announcement strip, and navigation header.*
+NEXORA connects a React and Vite storefront to a Django REST Framework and SQLite backend. Building it tied together relational modeling with protected foreign keys, query-parameter filtering on REST endpoints, idempotent database seeding, `localStorage` cart math, and responsive CSS layouts.
 
-### 5.2 Category Collections
+Working through the offline fallback and local proxy setup also showed how useful it is to decouple UI state from API availability early on. Next steps for the app would be adding user accounts, order persistence in Django, and a real checkout flow.
 
-The `Shop by mood.` section renders a 5-tile asymmetric grid covering Electronics (`01 / 05`), Fashion (`02 / 05`), Accessories (`03 / 05`), Home & Living (`04 / 05`), and Sports (`05 / 05`). Clicking any tile opens `/shop?category=<slug>`.
+## 10. Repository Submission
 
-![Category collections grid](screenshots/colloction.png)  
-*Figure 2 (`docs/screenshots/colloction.png`): Five-category collection grid linking directly to filtered shop views.*
+- **Repository:** `https://github.com/sayandhp/ecommerce` (branch: `main`)
 
-### 5.3 Brand Story and Footer
+### Local Run Commands
 
-Further down the home page, the `#story` manifesto block pairs a studio photograph with brand copy, followed by a quote banner and a three-column footer containing navigation links and a newsletter signup form.
-
-![Brand story section and footer](screenshots/ourstory.png)  
-*Figure 3 (`docs/screenshots/ourstory.png`): Manifesto section, quote strip, and footer layout.*
-
-### 5.4 Full Product Catalogue
-
-The `/shop` page (`ShopPg`) lists all 25 products in a 3-column grid with INR (`₹`) prices, star ratings, wishlist heart toggles, `Bestseller` / `Considered choice` tags, and hover `Add to bag` buttons. The left sidebar shows category item counts, price inputs, and a `Clear all` reset link.
-
-![Full product catalogue](screenshots/shop.png)  
-*Figure 4 (`docs/screenshots/shop.png`): Full `/shop` catalogue showing 25 items, sidebar counts, and sorting controls.*
-
-### 5.5 Category Filtering
-
-Selecting a category updates the query parameter (for example `?category=accessories`), updates the heading and result count (`05 pieces to love`), and displays a removable filter chip above the grid.
-
-![Category-filtered product view](screenshots/categorywise.png)  
-*Figure 5 (`docs/screenshots/categorywise.png`): Catalogue filtered to Accessories with active filter chip and updated item count.*
-
-### 5.6 Keyword Search
-
-The search input filters products as the user types by matching against product names and category names. Searching `"shir"` narrows the list to `01 pieces to love` (*Everyday Linen Shirt*) and shows a removable `"shir"` chip alongside the bottom preview-catalogue notice when the Django API is offline.
-
-![Keyword search results](screenshots/search.png)  
-*Figure 6 (`docs/screenshots/search.png`): Live search for `"shir"` narrowing the catalogue to one matching item.*
-
-### 5.7 Price Range Filtering and Sorting
-
-Entering `₹2500` to `₹4000` in the sidebar price fields narrows the listing to `05 pieces to love` (products priced at ₹3,890) with a removable `"Price range"` chip. The toolbar dropdown supports sorting by `Featured`, `Newest`, `Price: low to high`, and `Price: high to low`.
-
-![Price range filter view](screenshots/pricerangesort.png)  
-*Figure 7 (`docs/screenshots/pricerangesort.png`): Price range filtering (`₹2,500` to `₹4,000`) and sort selector.*
-
-### 5.8 Product Detail Page
-
-Visiting `/product/:id` (`DetPg`) renders a high-resolution product photo, category label, star rating, tax-inclusive INR price, description, and current stock (`12 available`). The quantity stepper clamps selections between `1` and `product.stock`, updates the `Add to bag` button total in real time (for example `02` units = `₹4,998`), and displays up to three related products from the same category below.
-
-![Product detail page](screenshots/overview.png)  
-*Figure 8 (`docs/screenshots/overview.png`): Product detail page for Everyday Linen Shirt with quantity `02` (`₹4,998`) and header badge `Bag 2`.*
-
-### 5.9 Shopping Bag and Order Summary
-
-The `/cart` view (`CrtPg`) reads persisted items from `localStorage`, lets users increment, decrement, or remove items, and recalculates the order summary automatically. Orders at or above ₹2,499 qualify for free shipping (`On us`), while smaller orders include a flat `₹99` shipping charge.
-
-![Shopping bag and order summary](screenshots/onbag.png)  
-*Figure 9 (`docs/screenshots/onbag.png`): Shopping bag displaying line items, quantity controls, free shipping, and order total (`₹4,998`).*
-
-## 6. Challenges Faced
-
-1. **Missing Python Runtime During Local Verification:**  
-   On the development Windows machine, `python` resolved only to the Microsoft Store alias and `py` was absent, so the Django server and database migrations could not be run locally. To keep the storefront functional and testable without the backend running, `useSt()` loads `fallbackCategories` and `fallbackProducts` from `frontend/src/data.js` and runs equivalent filtering and sorting in `ShopPg`, while displaying an unobtrusive notice at the bottom of the catalogue when the API is unreachable.
-2. **Cross-Origin Requests Between Vite and Django:**  
-   Running Vite on `http://localhost:5173` and Django on `http://127.0.0.1:8000` causes cross-origin requests in the browser. This was handled in two places: `frontend/vite.config.js` proxies `/api` traffic directly to `127.0.0.1:8000` during development, and `backend/config/settings.py` configures `django-cors-headers` for `http://localhost:5173` and `http://127.0.0.1:5173`.
-3. **Cart Persistence and Stock Limits Without Authentication:**  
-   Because the app has no user login flow, cart state had to survive browser refreshes without exceeding available stock. Serializing the bag to `localStorage` under `nexora-cart`, clamping the detail-page stepper to `product.stock`, and automatically removing items when quantity drops below `1` resolved both requirements.
-4. **Responsive Grid and Sidebar Layouts:**  
-   The asymmetric 5-category grid, filter sidebar, and two-column detail and cart views needed distinct adjustments on smaller viewports. Media queries in `frontend/src/style.css` (`max-width: 1000px`, `701px-900px`, and `max-width: 700px`) collapse the navigation into a mobile drawer, convert the sidebar into a toggleable `Refine` panel, and adjust grid column counts down to `320px` viewports.
-
-## 7. Conclusion and Local Setup
-
-NEXORA brings together a React and Vite storefront with a Django REST Framework and SQLite backend. The project covers relational data modeling with protected foreign keys, query-driven REST filtering, idempotent product seeding, `localStorage` cart persistence, and an offline fallback dataset.
-
-To run the application locally:
-
-- **Frontend:** Run `npm install` followed by `npm run dev` inside `frontend/`, then open `http://localhost:5173/`. (Verified with `vite build` and live HTTP `200` responses.)
-- **Backend (requires Python 3.10+):** Inside `backend/`, create and activate a virtual environment, run `pip install -r requirements.txt`, execute `python manage.py migrate` and `python manage.py seed_products`, and start the server with `python manage.py runserver` (`http://127.0.0.1:8000/api/`).
+- **Backend:** Activate `backend\.venv` (`backend\.venv\Scripts\activate` on Windows), run `python manage.py migrate` and `python manage.py seed_products`, then start Django with `python manage.py runserver` (`http://127.0.0.1:8000/api/`).
+- **Frontend:** Run `npm install` and `npm run dev` inside `frontend/`, then open `http://localhost:5173/`.

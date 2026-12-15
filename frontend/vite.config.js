@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// proxy to django
 export default defineConfig({
   plugins: [react()],
     server: {

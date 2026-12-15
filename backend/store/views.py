@@ -19,7 +19,7 @@ class ProductList(generics.ListAPIView):
       q = prm.get("search")
       if q:
         qs = qs.filter(Q(name__icontains=q) | Q(description__icontains=q) | Q(category__name__icontains=q))
-      # price filter
+      # skip non-numeric price params instead of raising 400
       for k, op in (("min_price", "gte"), ("max_price", "lte")):
           v = prm.get(k)
           if v:

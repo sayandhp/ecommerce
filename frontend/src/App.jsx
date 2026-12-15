@@ -6,7 +6,7 @@ import { fallbackCategories, fallbackProducts } from './data'
 const fmt = v => `₹${Number(v).toLocaleString('en-IN')}`
 const img = (u, w = 900) => u?.replace(/w=\d+/, `w=${w}`)
 
-// store hook, falls back to local data if api is dead
+// Start with bundled fallback data so the UI renders right away if the API is offline
 function useSt() {
   const [prods, setProds] = useState(fallbackProducts)
     const [cats, setCats] = useState(fallbackCategories)
@@ -222,7 +222,7 @@ function ShopPg({ st }) {
   const [mobF, setMobF] = useState(false)
   const cat = prm.get('category') || ''
 
-  // client side filter so it still works offline
+  // Filter on the client too so search and price bounds still work offline
   const vis = useMemo(() => st.prods.filter(p =>
       (!cat || p.category_slug === cat) &&
       (!trm || `${p.name} ${p.category_name}`.toLowerCase().includes(trm.toLowerCase())) &&
@@ -402,7 +402,6 @@ function CrtPg({ st }) {
             <div><span>Shipping</span><strong>{tot >= 2499 ? 'On us' : '₹99'}</strong></div>
             <div className="summary-total"><span>Total</span><strong>{fmt(tot + (tot >= 2499 ? 0 : 99))}</strong></div>
             <p>Taxes included where applicable. Shipping calculated at checkout.</p>
-            {/* TODO: hook up actual checkout flow later */}
               <button className="button dark checkout" onClick={() => alert('Checkout is a demo feature. Your cart is saved for later.')}>
                 Continue to checkout <ArrowRight size={16} />
               </button>

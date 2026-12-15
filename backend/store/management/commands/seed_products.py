@@ -2,7 +2,6 @@ from django.core.management.base import BaseCommand
 from django.utils.text import slugify
 from store.models import Category, Product
 
-# sample catalog
 RAW = {
   "Electronics": ["Arc Wireless Headphones", "Pulse Mini Speaker", "Nova Smartwatch", "Orbit Mechanical Keyboard", "Halo Desk Lamp"],
   "Fashion": ["Everyday Linen Shirt", "Studio Crossbody", "Weekend Tote", "Cloud Knit Sweater", "Contour Sunglasses"],

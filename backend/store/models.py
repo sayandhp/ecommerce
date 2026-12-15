@@ -1,6 +1,5 @@
 from django.db import models
 
-# db tables
 class Category(models.Model):
   name = models.CharField(max_length=80, unique=True)
   slug = models.SlugField(unique=True)
